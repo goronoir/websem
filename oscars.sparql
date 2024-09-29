@@ -1,0 +1,37 @@
+PREFIX ex: <http://example.org/oscars#>
+
+CONSTRUCT {
+    ?movie a ex:Movie ;
+    ex:title ?title ;
+    ex:year ?year ;
+    ex:oscarsYear ?oscarsYear ;
+    ex:genre ?genre ;
+    ex:theme ?theme ;
+    ex:winner ?winner ;
+    ex:director ?director ;
+    ex:directorGender ?directorGender ;
+    ex:country ?country ;
+    ex:summary ?summary ;
+    ex:award ?award ;
+    ex:ratingEbert ?ratingEbert ;
+    ex:ratingRottenTomatoes ?ratingRottenTomatoes .
+}
+WHERE {
+    # Creating RDF subject URI for each movie
+    BIND(URI(CONCAT("http://example.org/movie/", REPLACE(?Movie_Title, " ", "_"))) AS ?movie)
+
+    # Binding CSV columns to SPARQL variables, removing spaces from relevant fields
+    BIND(REPLACE(?Movie_Title, " ", "_") AS ?title)
+    BIND(?Year AS ?year)
+    BIND(?Oscars_Year AS ?oscarsYear)
+    BIND(REPLACE(?Genre, " ", "_") AS ?genre)
+    BIND(REPLACE(?Theme, " ", "_") AS ?theme)
+    BIND(REPLACE(?Winner, " ", "_") AS ?winner)  # "Winner" is simplified
+    BIND(REPLACE(?Director, " ", "_") AS ?director)
+    BIND(?Director_S AS ?directorGender)
+    BIND(REPLACE(?Country, " ", "_") AS ?country)
+    BIND(?Summary AS ?summary)
+    BIND(REPLACE(?Award, " ", "_") AS ?award)
+    BIND(?EbertRating AS ?ratingEbert)
+    BIND(?RottenTomatoes AS ?ratingRottenTomatoes)
+}
