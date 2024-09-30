@@ -8,7 +8,7 @@ Guillemot Corentin
 
 ## Projet Nominated Oscars
 
-Dataset: [Oscars Nominées](https://www.kaggle.com/datasets/adycbn/oscar-international-feature-film-nominees)
+Dataset: [Oscars Nominés](https://www.kaggle.com/datasets/adycbn/oscar-international-feature-film-nominees)
 
 ## Description
 
