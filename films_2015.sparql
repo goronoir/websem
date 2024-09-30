@@ -1,0 +1,11 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ex: <http://example.org/#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?film ?title ?year
+WHERE {
+    ?film rdf:type ex:Movie ;
+    ex:title ?title ;
+    ex:year ?year .
+    FILTER (xsd:integer(?year) >= 2015)
+}
