@@ -20,3 +20,8 @@ $ .\tarql\target\appassembler\bin\tarql oscars.sparql oscars_all.csv > oscars.tt
 
 ```
 
+Ou en utilisant le script python
+```
+$ python mapping.py
+```
+
