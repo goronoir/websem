@@ -1,11 +1,12 @@
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX ex: <http://example.org/#>
+PREFIX dbo: <http://dbpedia.org/ontology/>
 
 SELECT ?film ?title ?year
 WHERE {
-    ?film rdf:type ex:Movie ;
-    ex:country "France" ;
-    ex:title ?title ;
-    ex:year ?year .
+    ?film rdf:type dbo:Movie ;
+    dbo:country "France" ;
+    dbo:title ?title ;
+    ex:releaseYear ?year .
 }
 
