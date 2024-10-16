@@ -16,9 +16,15 @@ DBPEDIA = Namespace("http://dbpedia.org/resource/")
 g.bind("ex", EX)
 g.bind("dbo", DBO)
 
+# Function to process list-like strings
+def convert_string_to_list(cell):
+    cell = cell.strip("[]")  # Remove the square brackets
+    return [item.strip().strip("'") for item in cell.split("/") if item]
+
 # Function to create URIs
 def create_uri(base, value):
-    return URIRef(DBPEDIA + value.replace(" ", "_") )
+    return URIRef(DBPEDIA + value.replace(" ", "_"))
+
 # Process each row in the movies DataFrame
 for index, row in movies_df.iterrows():
     # Create URIs for movie and director
@@ -30,15 +36,18 @@ for index, row in movies_df.iterrows():
     g.add((movie_uri, DBO.title, Literal(row['Movie_Title'])))
     g.add((movie_uri, EX.releaseYear, Literal(row['Year'], datatype=XSD.integer)))
     g.add((movie_uri, EX.oscarsYear, Literal(row['Oscars_Year'])))
-    g.add((movie_uri, DBO.genre, Literal(row['Genre'])))
-    g.add((movie_uri, DBO.type, Literal(row['Theme'])))
-    g.add((movie_uri, EX.award, Literal(row['Winner'])))
+    genres = convert_string_to_list(Literal(row['Genre']))
+    for genre in genres:
+        g.add((movie_uri, DBO.genre, Literal(genre)))
+    if pd.notnull(row['Theme']):
+           g.add((movie_uri, DBO.type, Literal(row['Theme'])))
+    g.add((movie_uri, EX.winner, Literal(row['Winner'])))
     g.add((movie_uri, DBO.director, director_uri))
     g.add((movie_uri, DBO.country, Literal(row['Country'])))
     g.add((movie_uri, DBO.abstract, Literal(row['Summary'])))
     g.add((movie_uri, EX.award, Literal(row['Award'])))
     if pd.notnull(row['EbertRating']):
-            g.add((movie_uri, EX.imdbScore, Literal(row['EbertRating'], datatype=XSD.float)))
+        g.add((movie_uri, EX.imdbScore, Literal(row['EbertRating'], datatype=XSD.float)))
     if pd.notnull(row['RottenTomatoes']):
         g.add((movie_uri, EX.tmdbScore, Literal(row['RottenTomatoes'], datatype=XSD.float)))
 
